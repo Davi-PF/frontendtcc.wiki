@@ -27,12 +27,6 @@ A configuração adequada do ambiente é essencial para garantir que o frontend 
 3. **Editor de Código**:
    - Recomendado: [Visual Studio Code](https://code.visualstudio.com/).
 
-4. **AWS CLI (opcional)**:
-   - Para deploy em produção na AWS, instale e configure a AWS CLI:
-     ```bash
-     aws configure
-     ```
-
 ---
 
 ## Configuração do Ambiente Local
