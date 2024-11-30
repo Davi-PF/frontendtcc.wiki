@@ -244,3 +244,84 @@ Este diagrama detalha as relações entre os componentes e serviços responsáve
 
 3. **Integração de Funcionalidades**
    - O `NotificationFacadeController` gerencia operações complexas utilizando o `NotificationFacadeHandler`, que interage com o `NotificationFacadeService`.
+
+### Diagrama de Segurança (Token JWT)
+
+![image](https://github.com/user-attachments/assets/a413457e-5fae-490f-9842-4a0aeb19ca61)
+
+Este diagrama representa uma arquitetura voltada para autenticação e gerenciamento de usuários com foco no uso de **tokens JWT (JSON Web Token)**. Ele destaca componentes para usuários temporários e permanentes, incluindo controladores, serviços, repositórios e a configuração de segurança. Aqui, o foco será na parte do **token temporário**.
+
+---
+
+### **Componentes Relacionados a Tokens Temporários**
+
+### **Entidades**
+- **TempUser**:
+  - Representa um usuário temporário no sistema.
+  - Utilizado em fluxos como criação de contas ou operações que não requerem um usuário permanente.
+
+---
+
+### **Repositórios**
+- **TempUserRepository**:
+  - Gerencia a persistência de dados para usuários temporários.
+  - Usado pelo `TempUserService` para acessar, salvar e manipular registros de usuários temporários.
+
+---
+
+### **Serviços**
+- **TempUserService**:
+  - Serviço responsável por operações relacionadas a usuários temporários.
+  - Principais responsabilidades:
+    - Criar registros temporários de usuários.
+    - Gerar tokens JWT específicos para usuários temporários.
+    - Validar e manipular dados temporários utilizando o `TempUserRepository`.
+
+- **JwtTokenProvider**:
+  - Fornece funcionalidades para criação, validação e manipulação de tokens JWT.
+  - É utilizado pelo `TempUserService` para gerar tokens JWT temporários que autenticam ou validam ações do usuário temporário.
+
+---
+
+### **Controladores**
+- **TempUserController**:
+  - Exposição de endpoints para gerenciar usuários temporários.
+  - Utiliza o `TempUserService` para atender requisições relacionadas, como:
+    - Registro de usuários temporários.
+    - Recuperação ou validação de tokens temporários.
+
+- **AuthController**:
+  - Controlador principal para autenticação no sistema.
+  - Pode colaborar com o `TempUserService` para tratar fluxos específicos de autenticação com usuários temporários.
+
+---
+
+### **Filtro de Autenticação**
+- **JwtAuthFilter**:
+  - Intercepta requisições para validar tokens JWT.
+  - Utiliza o `JwtTokenProvider` para verificar a autenticidade de tokens temporários e garantir acesso seguro a recursos limitados.
+
+---
+
+**Fluxo de Operações com Tokens Temporários**
+1. **Criação de Usuário Temporário**:
+   - O cliente faz uma solicitação para registrar um usuário temporário.
+   - A requisição é recebida pelo `TempUserController`, que delega ao `TempUserService`.
+   - O `TempUserService` cria o registro no `TempUserRepository` e utiliza o `JwtTokenProvider` para gerar um token JWT temporário.
+
+2. **Validação de Token**:
+   - Uma requisição com um token temporário é interceptada pelo `JwtAuthFilter`.
+   - O `JwtAuthFilter` valida o token usando o `JwtTokenProvider`.
+   - Se válido, o acesso é concedido aos recursos permitidos para usuários temporários.
+
+3. **Expiração e Remoção**:
+   - O sistema pode definir uma validade para tokens temporários.
+   - Quando expiram, o `TempUserService` remove registros associados no `TempUserRepository`.
+
+---
+
+### **Objetivo Geral**
+A parte de tokens temporários no sistema permite que usuários realizem operações sem a necessidade de uma conta permanente. Essa abordagem é útil para fluxos como:
+- Registro inicial.
+- Operações transitórias com acesso limitado.
+- Fluxos de validação antes de completar a criação de uma conta permanente.
