@@ -1,4 +1,4 @@
-# Diagramas do Sistema
+# Diagramas de Sistema
 
 ## Introdução
 
