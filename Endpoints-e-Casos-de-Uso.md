@@ -1,137 +1,184 @@
+
 # Endpoints e Casos de Uso
 
 ## Introdução
-Os endpoints do ZLO Login foram projetados para fornecer funcionalidades de autenticação robustas e atender aos casos de uso específicos dos diferentes tipos de usuários. Esta seção detalha cada endpoint, o fluxo de uso associado, exemplos de requisições e as respostas esperadas. 
+
+Os endpoints do ZLO Trackband Frontend (Third Party Access) foram criados para garantir que a interação do terceiro com o sistema sejam feitas de maneira segura e garantindo que não haja conflitos entre diversos usuários acessando diversas pulseiras. Esta seção detalha cada endpoint utilizado por essa parte do projeto, o fluxo de uso associado, exemplos de requisições e as respostas esperadas.
 
 ---
 
 ## Lista de Endpoints
 
-### 1. Registro de Usuário
-- **Endpoint**: `POST {HOST}/auth/register`
-- **Descrição**: Este endpoint permite registrar um novo usuário na plataforma.
+### 1. Criptografar URL
+- **Endpoint**: `POST {HOST}/api/url/encrypt`
+- **Descrição**: Criptografa dados sensíveis para transmissão segura.
 - **Casos de Uso**:
-  - Criar contas para novos cuidadores ou responsáveis.
-  - Vincular permissões de acordo com a ROLE escolhida.
+  - Ao descriptografar os dados da URL e separá-los para uso futuro em variáveis distintas, é armazenado no local storage os dados que são pertinentes para uso e eles então são criptografados através desse endpoint.
 
 **Exemplo de Requisição**:
 ```json
 {
-  "email": "usuario@exemplo.com",
-  "password": "senha123",
-  "role": "RESPONSÁVEL"
+  "data": "informacoesSensiveis"
 }
 ```
 
 **Resposta**:
-- **200 OK**: Usuário criado com sucesso.
-- **Erros**:
-  - **409 Conflict**: Usuário já existe.
-  - **400 Bad Request**: Dados inválidos ou ausentes.
+- **200 OK**: Dados criptografados com sucesso.
+- **500 Server Exception**: Estrutura de requisição incorreta.
 
 ---
 
-### 2. Login de Usuário
-- **Endpoint**: `POST {HOST}/auth/login`
-- **Descrição**: Autentica o usuário e retorna um token JWT para acesso seguro.
+### 2. Descriptografar URL
+- **Endpoint**: `POST {HOST}/api/url/decrypt`
+- **Descrição**: Descriptografa dados recebidos de URLs seguras.
 - **Casos de Uso**:
-  - Permitir login de cuidadores, responsáveis ou administradores.
-  - Gerar tokens com base na ROLE do usuário.
+  - Descriptografa os dados da URL para que sejam separados em variáveis locais;
+  - Garante que os outros endpoints e telas utilizem os dados descriptografados na hora que forem necessários, sem a necessidade de armazenamento deles decriptados.
 
 **Exemplo de Requisição**:
 ```json
 {
-  "email": "usuario@exemplo.com",
-  "password": "senha123"
+  "encryptedData": "dadosCriptografados"
 }
 ```
 
 **Resposta**:
-- **200 OK**: Token JWT gerado com sucesso.
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-}
-```
-- **Erros**:
-  - **403 Forbidden**: Credenciais inválidas.
-  - **400 Bad Request**: Formato da requisição incorreto.
+- **200 OK**: Dados descriptografados com sucesso.
+- **500 Server Exception**: Estrutura de requisição incorreta.
 
 ---
 
-### 3. Dashboard por Role
-- **Endpoint**: `GET {HOST}/api/{role}/dashboard`
-- **Descrição**: Garante acesso a áreas restritas com base na ROLE do usuário.
+### 3. Verificar CPF e Telefone de Emergência
+- **Endpoint**: `POST {HOST}/api/dependent/commonuser/verifyDependentsCPFandEmergPhone/params`
+- **Descrição**: Verifica a combinação de CPF e telefone de emergência de dependentes.
 - **Casos de Uso**:
-  - Garantir que cuidadores tenham acesso apenas às suas funcionalidades.
-  - Bloquear acessos não autorizados a dashboards de outros perfis.
-
-**Exemplo de Requisição**:
-- **Cabeçalho**:
-  ```text
-  Authorization: Bearer <seu-token-jwt>
-  ```
-- **Resposta**:
-  - **200 OK**: Bem-vindo ao dashboard.
-  - **403 Forbidden**: Acesso negado.
-
----
-
-### 4. Recuperação de Senha
-- **Endpoint**: `POST {HOST}/auth/forgot-password`
-- **Descrição**: Envia um e-mail para redefinição de senha com um link contendo um token JWT temporário.
-- **Casos de Uso**:
-  - Garantir que usuários possam recuperar suas contas de forma segura.
+  - Garantir que as informações do dependente sejam válidas.
 
 **Exemplo de Requisição**:
 ```json
 {
-  "email": "usuario@exemplo.com"
+  "cpf": "12345678900",
+  "emergencyPhone": "5547999999999"
 }
 ```
 
 **Resposta**:
-- **200 OK**: E-mail enviado com sucesso.
-- **Erros**:
-  - **404 Not Found**: E-mail não registrado.
+- **200 OK**: Informações verificadas com sucesso.
+- **404 NOT FOUND**: Responsável com CPF informado não foi encontrado.
 
 ---
 
-### 5. Redefinição de Senha
-- **Endpoint**: `POST {HOST}/auth/reset-password`
-- **Descrição**: Redefine a senha do usuário com base no token JWT recebido.
+### 4. Buscar Dependente por ID
+- **Endpoint**: `GET {HOST}/api/dependent/commonuser/findById/{id}`
+- **Descrição**: Recupera informações do dependente com base no CPF.
 - **Casos de Uso**:
-  - Permitir redefinição de senha após esquecer ou querer atualizar credenciais.
+  - Obter detalhes de um dependente específico.
+
+**Exemplo de Resposta**:
+- **200 OK**: Dados do dependente retornados.
+- **404 NOT FOUND**: Dependente com o CPF informado não existe.
+
+---
+
+### 5. Enviar SMS
+- **Endpoint**: `POST {HOST}/api/smshandler/`
+- **Descrição**: Envia mensagens SMS para números registrados.
+- **Casos de Uso**:
+  - Enviar o código de 6 digitos para o celular do Terceiro, que requisitou mais dados do dependente.
 
 **Exemplo de Requisição**:
 ```json
 {
-  "token": "jwtTokenValido",
-  "newPassword": "novaSenha123"
+  "sendDate": "2024-11-22 10:15:30",
+  "cpfDep": "55566677788",
+  "phoneUser": "+5547999999999"
 }
+
 ```
 
 **Resposta**:
-- **200 OK**: Senha redefinida com sucesso.
-- **403 Forbidden**: Token JWT inválido ou expirado.
+- **200 OK**: SMS enviado com sucesso.
 
 ---
 
-### 6. Criação de Usuário Temporário
-- **Endpoint**: `POST {HOST}/auth/temp-user`
-- **Descrição**: Gera um token JWT temporário para acessos rápidos e descartáveis.
+### 6. Verificar Código de SMS
+- **Endpoint**: `POST {HOST}/api/smshandler/verifySmsCode?smsCode=111111&returnDate=2024-06-02 14:05:00&cpfDep=11122233344`
+- **Descrição**: Verifica o código enviado por SMS.
 - **Casos de Uso**:
-  - Permitir acessos temporários para ajuda pontual de dependentes.
-  - Registrar logs de acessos temporários para auditoria.
+  - Garantir a autenticidade do código informado pelo Terceiro.
+
+**Resposta**:
+- **200 OK**: Código verificado com sucesso.
+- **404 NOT FOUND**: Código informado esta incorreto.
+
+---
+
+### 7. Histórico de Escaneamentos
+- **Endpoint**: `POST {HOST}/api/scanHistory`
+- **Descrição**: Envia as informações do Terceiro para um banco que armazena os histórico de escaneamento de determinada pulseira.
+- **Casos de Uso**:
+  - Pega os dados referentes ao escaneamento da pulseira (data e hora, quem escaneou, localização, etc) e envia para o banco de dados
 
 **Exemplo de Requisição**:
 ```json
 {
-  "email": "tempuser@exemplo.com",
-  "phoneNumber": "5547999999999"
+    "scanName": "Nome Sobrenome",
+    "scanEmail": "nomeSobrenome@example.com",
+    "scanPhone": "21987654321",
+    "depCpf": "11122233344",
+    "scanDateTime": 1718846987.791776000,
+    "latitude": -27.9068,
+    "longitude": -47.1729
+}
+```
+
+**Exemplo de Resposta**:
+- **200 OK**: Histórico retornado com sucesso.
+- **500 Server Exception**: Requisição JSON em formato inválido.
+
+---
+
+### 8. Buscar Responsável por Telefone
+- **Endpoint**: `GET {HOST}/api/responsible/findByTelefone/{telefone}`
+- **Descrição**: Recupera informações de um responsável com base no telefone atrelado à url.
+- **Casos de Uso**:
+  - Identificar rapidamente o responsável atrelado ao dependente.
+
+**Exemplo de Resposta**:
+- **200 OK**: Dados do responsável retornados.
+- **404 NOT FOUND**: Telefone sem responsável atrelado.
+
+---
+
+### 9. Enviar e Registrar Notificação
+- **Endpoint**: `POST {HOST}/api/notifications/sendAndStore`
+- **Descrição**: Envia uma notificação e registra o evento.
+- **Casos de Uso**:
+  - Ao obter quem é o responsável do dependente, é disparado uma notificação aos dispositivos atrelados ao responsável.
+
+**Exemplo de Requisição**:
+```json
+{
+    "title":"ZLO Trackband",
+    "body": "A pulseira de {nome_dependente} foi escaneada.",
+    "cpfResponsavel": "09876543210",
+    "cpfDependente": "55566677788"
 }
 ```
 
 **Resposta**:
-- **200 OK**: Token JWT gerado com sucesso.
-- **400 Bad Request**: Dados inválidos.
+- **200 OK**: Notificação enviada e registrada.
+
+---
+
+### 10. Buscar Nome do Dependente por CPF
+- **Endpoint**: `GET {HOST}/api/dependent/findDependentNameByCpf/{cpf}`
+- **Descrição**: Recupera o nome do dependente com base no CPF.
+- **Casos de Uso**:
+  - Utilizado para encaminhar o nome junto a notificação.
+
+**Exemplo de Resposta**:
+- **200 OK**: Nome do dependente retornado.
+- **404 NOT FOUND**: Não existe dependente cadastrado com o CPF informado.
+
+---
