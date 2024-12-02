@@ -1,8 +1,8 @@
 # Diagramas do Sistema
 
 ## Introdução
-Os diagramas abaixo detalham a arquitetura, o fluxo de funcionamento e as relações internas e externas do ZLO Login. Esses diagramas foram criados para facilitar o entendimento de como o microserviço opera e como ele se integra à plataforma ZLO.
 
+Os diagramas abaixo detalham a arquitetura, o fluxo de funcionamento e as relações internas e externas do Frontend acessado pelo Terceiro.
 ---
 
 ## 1. Diagrama de Arquitetura
