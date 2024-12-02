@@ -3,6 +3,7 @@
 ## Introdução
 
 Os diagramas abaixo detalham a arquitetura, o fluxo de funcionamento e as relações internas e externas do Frontend acessado pelo Terceiro.
+
 ---
 
 ## 1. Diagrama de Arquitetura
