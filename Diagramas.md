@@ -1,327 +1,607 @@
-# Diagramas do Modelo C4
+# Modelagem C4 geral
 
-Abaixo, segue os diagramas do modelo C4 desse frontend, pertinente ao fluxo dele.
+A modelagem C4 é uma abordagem para descrever a arquitetura de software, utilizando quatro níveis de abstração: Contexto, Contêineres, Componentes e Código. Essa técnica ajuda a criar uma visão clara e compreensível do sistema, desde o panorama geral até os detalhes mais técnicos, garantindo alinhamento entre equipes técnicas e não técnicas.
 
-## 1. Diagrama de Contexto
+---
 
-![diagrama c4-Diagrama de Contexto](https://github.com/user-attachments/assets/13bceb68-5abc-454f-b6cf-25a9d215bc10)
+## Diagrama de Contexto
 
-Este diagrama descreve o funcionamento do sistema ZLO Trackband (Frontend acessado pelo terceiro), que utiliza uma pulseira NFC para gerenciar informações de dependentes em situações de emergência:
+### O que é?
+O diagrama de contexto fornece uma visão geral da aplicação, mostrando como ela interage com atores externos, como usuários e sistemas. Ele é útil para:
+- Identificar quem usa o sistema.
+- Mapear os sistemas externos com os quais o sistema se comunica.
+- Entender os fluxos de dados em alto nível.
 
-1. **Pulseira do Dependente**: Contém um chip NFC com um link criptografado que armazena informações do dependente. Este link pode ser escaneado por terceiros para acessar os dados.
+### O que este diagrama agrega à aplicação?
+- Demonstra como o sistema interage com usuários, o microserviço de autenticação e o backend.
+- Mostra as dependências externas, como o sistema de gerenciamento de responsáveis.
 
-2. **Terceiro**: Pessoa que escaneia a pulseira para obter informações do dependente. Ao fazer isso, é direcionado ao sistema ZLO Trackband.
+**Diagrama de Contexto:**
 
-3. **ZLO Trackband (Frontend)**: Sistema que processa a leitura da pulseira, descriptografa os dados e os organiza para exibição. Ele também permite que o terceiro notifique o responsável ou acesse informações adicionais, conforme necessário.
+![image](https://github.com/user-attachments/assets/750d7d4a-5842-4c76-87dc-4fa713841607)
 
-4. **Firebase Cloud Messaging**: Serviço que envia notificações ao responsável quando a pulseira é escaneada, informando sobre a interação.
+---
 
-5. **Responsável**: Gerencia as informações do dependente e recebe notificações sobre interações feitas com a pulseira.
+## Diagrama de Contêineres
 
-6. **Banco de Dados (AWS RDS)**: Centraliza todas as informações do dependente, disponibilizando-as ao sistema ZLO Trackband quando requisitadas.
+### O que é?
+O diagrama de contêineres detalha os principais contêineres do sistema, como aplicativos, serviços e bancos de dados, além de suas interações. Ele é útil para:
+- Entender como o sistema está dividido em contêineres.
+- Identificar protocolos de comunicação entre os contêineres.
+- Mapear onde os dados estão armazenados.
 
-O fluxo principal ocorre quando o terceiro escaneia a pulseira, acionando o sistema para processar os dados e por consequência notificar o responsável, o informando que o chip da pulseira de seu determinado dependente foi lida.
+### O que este diagrama agrega à aplicação?
+- Explica como o frontend, backend e microserviços interagem para suportar as funcionalidades da aplicação.
+- Destaca a comunicação com o banco de dados PostgreSQL e o sistema externo de gerenciamento.
 
-## 2. Diagrama de Container
+**Diagrama de Contêineres:**
 
-![diagrama c4-Diagrama de Container](https://github.com/user-attachments/assets/f9ccbebc-336e-4210-b1af-cc88570f8629)
+![image](https://github.com/user-attachments/assets/7916f10d-9d60-45cb-8646-34b7d881ca46)
 
-Este diagrama detalha a arquitetura dos componentes do sistema ZLO Trackband, que utiliza uma pulseira NFC para gerenciar informações de dependentes, permitindo acesso seguro e envio de notificações em situações de emergência. A seguir, estão os principais elementos do sistema e suas interações:
+---
 
-**Terceiro**
-- **Tipo**: [External Person]
-- Descrição: Pessoa responsável por escanear a pulseira NFC do dependente para acessar informações importantes.
-- Interação: Escaneia a pulseira usando NFC e HTTPS, acessando a URL armazenada.
+## Diagrama de Componentes
 
-**Responsável**
-- **Tipo**: [Person]
-- Descrição: Gerencia as informações do dependente e recebe notificações sobre interações com a pulseira.
-- Interação: Recebe notificações enviadas pelo sistema.
+### O que é?
+O diagrama de componentes detalha a arquitetura interna de um contêiner específico, mostrando os principais componentes de software e suas interações. Ele é útil para:
+- Visualizar a divisão de responsabilidades dentro de um contêiner.
+- Mapear dependências entre componentes.
+- Facilitar a compreensão técnica para desenvolvedores.
 
-**Firebase Cloud Messaging**
-- **Tipo**: [External Software System]
-- Descrição: Serviço externo que envia notificações para o responsável quando a pulseira é escaneada.
-- Interação: Detecta a interação do terceiro e dispara uma notificação para o responsável.
+### O que este diagrama agrega à aplicação?
+- Mostra como o **HubZlo Backend** está dividido em componentes como serviços REST, repositórios e camadas de negócio.
+- Ajuda a identificar pontos de interação, como o uso de serviços de autenticação pelo backend.
 
-**Aplicação Web**
-- **Tecnologia**: [Java, Spring Boot]
-- Descrição: Encaminha as informações do dependente para a interface web acessada pelo terceiro.
-- Interação: Processa os dados recebidos da API interna e os organiza para a interface web.
+**Diagrama de Componentes:**
 
-**Página Web**
-- **Tecnologia**: [Javascript, React]
-- Descrição: Interface acessível pelo terceiro após escanear a pulseira, exibindo as informações necessárias do dependente.
-- Interação: Recebe informações processadas pela aplicação web e as exibe conforme o fluxo do terceiro.
+![image](https://github.com/user-attachments/assets/4538fc1a-be6d-4e62-9574-f7ffd2590874)
 
-**API Interna**
-- **Tipo**: [Software System]
-- Descrição: Responsável por fornecer as funcionalidades do sistema através de APIs JSON/HTTPS.
-- Interação:
-  - Faz requisições ao banco de dados para obter informações do dependente.
-  - Envia os dados requisitados para a aplicação web.
+---
 
-**Banco de Dados (AWS RDS)**
-- **Tecnologia**: [PostgreSQL v16]
-- Descrição: Armazena todas as informações relacionadas aos dependentes e interações com a pulseira.
-- Interação:
-  - Responde às requisições da API interna.
-  - Garante a persistência e segurança dos dados do sistema.
+## Diagrama de Código
 
-### Fluxo Principal
-1. **Terceiro** escaneia a pulseira NFC, acessando a **URL armazenada**.
-2. A **Aplicação Web** processa os dados e interage com a **API Interna** para requisitar as informações necessárias.
-3. A **API Interna** consulta o **Banco de Dados** para obter as informações do dependente.
-4. As informações são enviadas para a **Página Web**, que as exibe para o terceiro.
-5. O **Firebase Cloud Messaging** notifica o **Responsável** sobre a interação.
+### O que é?
+O diagrama de código foca em um nível altamente detalhado, mostrando classes, métodos ou pacotes. Ele é opcional na modelagem C4 e útil principalmente para desenvolvedores.
 
-## 3. Diagrama de Componente
+### O que este diagrama agrega à aplicação?
+- Detalha a organização interna de um componente, como o gerenciamento de candidaturas no backend.
+- Permite um entendimento aprofundado da estrutura do código.
 
-![diagrama c4-Diagrama de Componente](https://github.com/user-attachments/assets/3e439713-89a3-4c26-8747-78ce305e4f42)
+**Diagramas de Código:**
 
-Este diagrama detalha os componentes internos do sistema ZLO Trackband (Frontend), destacando como os diferentes módulos colaboram para processar dados, enviar notificações e exibir informações aos usuários.
+## 1. Fluxo do dependente
 
-**Página Web**
-- **Tecnologia**: [Javascript, React]
-- **Descrição**: Interface acessível pelo terceiro para visualizar as informações do dependente.
-- **Interação**:
-  - Faz chamadas à API para obter informações necessárias via JSON/HTTPS.
-  - Exibe as informações processadas para o terceiro.
+![image](https://github.com/user-attachments/assets/0ae0ecdd-9096-453e-9c99-5cdfb14eb78e)
 
-**Controller de Decodificação**
-- **Tecnologia**: [Spring Boot]
-- **Descrição**: Responsável por decodificar a URL acessada pelo terceiro para extrair informações úteis.
-- **Interação**:
-  - Utiliza o **Componente de Segurança** para autorizar as requisições.
-  - Realiza a leitura e escrita de dados no **Banco de Dados**.
+Este diagrama descreve a estrutura e as interações entre os componentes relacionados ao gerenciamento de dependentes no sistema. Ele segue um padrão de camadas e destaca o uso de interfaces, serviços e exceções para manipulação dos dados.
 
-**Componente de Segurança**
-- **Tecnologia**: [Spring Bean]
-- **Descrição**: Gera e valida tokens JWT para garantir a segurança das requisições.
-- **Interação**:
-  - Autoriza acessos temporários aos endpoints.
-  - Protege a comunicação entre componentes e o banco de dados.
+### **Componentes e Relacionamentos**
 
-**Controller com Gatilho de Notificação**
-- **Tecnologia**: [Javascript, Spring Bean]
-- **Descrição**: Detecta quando o link da pulseira é acessado e aciona o envio de notificações.
-- **Interação**:
-  - Utiliza o **Componente de Notificação** para enviar alertas.
-  - Notifica o responsável via Firebase Cloud Messaging.
+**Interfaces**
+- **IDependentRepository**
+  - Define a interface para as operações de repositório relacionadas aos dependentes.
+  - Implementada pelo `DependentService` para acessar dados do repositório.
 
-**Componente de Notificação**
-- **Tecnologia**: [Spring Bean]
-- **Descrição**: Gera e envia notificações para os dispositivos dos responsáveis.
-- **Interação**:
-  - Utiliza o **Firebase Cloud Messaging** para entregar as notificações.
+- **IDependentService**
+  - Define a interface para os serviços relacionados ao gerenciamento de dependentes.
+  - Implementada pelo `DependentService` para realizar as operações de serviço.
 
-**Banco de Dados (AWS RDS)**
-- **Tecnologia**: [PostgreSQL v16]
-- **Descrição**: Centraliza as informações dos dependentes e as interações com as pulseiras.
-- **Interação**:
-  - Recebe consultas e atualizações do **Controller de Decodificação**.
-  - Garante a persistência e integridade dos dados.
+---
 
-**Firebase Cloud Messaging**
-- **Tecnologia**: [External Software System]
-- **Descrição**: Serviço externo responsável por entregar notificações.
-- **Interação**:
-  - Recebe as solicitações do **Componente de Notificação** para envio.
+**Exceções**
+- **ResourceNotFoundException**
+  - Lançada quando um recurso solicitado não é encontrado no repositório.
+  - Utilizada pelo `DependentService`.
 
-### Fluxo Principal
-1. O **Terceiro** acessa a **Página Web**, que faz chamadas à API para obter informações.
-2. O **Controller de Decodificação** processa a URL e extrai os dados necessários.
-3. O **Componente de Segurança** valida as requisições e autoriza o acesso.
-4. O **Controller com Gatilho de Notificação** detecta a interação e aciona o **Componente de Notificação**.
-5. O **Componente de Notificação** utiliza o **Firebase Cloud Messaging** para enviar notificações ao **Responsável**.
-6. O **Banco de Dados** é consultado e atualizado conforme necessário.
+- **RequiredObjectIsNullException**
+  - Lançada quando um objeto obrigatório é passado como nulo durante uma operação.
+  - Utilizada pelo `DependentService` para validação de entrada.
 
-## 4. Diagrama de Código
+---
 
-### Diagrama de Notificação
+**Classes**
+- **DependentService**
+  - Implementa `IDependentService`.
+  - Interage com o `IDependentRepository` para acessar e manipular dados dos dependentes.
+  - Realiza validações e pode lançar exceções como `ResourceNotFoundException` e `RequiredObjectIsNullException`.
 
-![idea64_6gRq6haqJE](https://github.com/user-attachments/assets/736b5022-fd9f-48c9-a5ed-adfb62cd1ac3)
+- **DependentHandler**
+  - Atua como um middleware entre o `DependentService` e o `DependentController`.
+  - Gerencia chamadas de serviço e lida com exceções, delegando operações para o `DependentService`.
 
-Este diagrama detalha as relações entre os componentes e serviços responsáveis pelo armazenamento e manipulação de notificações no sistema. A estrutura apresentada segue o padrão de camadas, com handlers, services e controllers interagindo para atender às requisições.
+- **DependentController**
+  - Controlador que expõe endpoints para operações relacionadas aos dependentes.
+  - Utiliza o `DependentHandler` para processar as requisições.
 
-## **Componentes e Relacionamentos**
+---
 
-### **Interfaces**
+** Fluxo de Operações**
+1. O **DependentController** recebe a requisição de um cliente.
+2. A requisição é delegada ao **DependentHandler**, que interage com o **DependentService**.
+3. O **DependentService** utiliza o **IDependentRepository** para acessar ou manipular dados no repositório.
+4. Durante o processamento:
+   - Se o recurso não for encontrado, uma `ResourceNotFoundException` é lançada.
+   - Se um objeto obrigatório for nulo, uma `RequiredObjectIsNullException` é lançada.
+5. O resultado ou uma exceção é retornado ao controlador, que envia a resposta apropriada ao cliente.
+
+---
+
+**Objetivo Geral**
+O diagrama demonstra uma arquitetura limpa e modular, separando responsabilidades entre controle, manipulação de dados e serviços. O uso de exceções específicas e interfaces promove robustez e manutenibilidade no código.
+
+## 2. Fluxo do responsável
+
+![image](https://github.com/user-attachments/assets/6823b3e0-0b8a-4100-8e33-c486da813d3e)
+
+Este diagrama descreve a estrutura e as interações entre os componentes responsáveis pelo gerenciamento de responsáveis no sistema. Ele utiliza uma arquitetura em camadas, com controladores, serviços, handlers e repositórios para organizar as responsabilidades.
+
+### **Componentes e Relacionamentos**
+
+**Interfaces**
+- **IResponsibleRepository**
+  - Define a interface para as operações de repositório relacionadas aos responsáveis.
+  - Implementada pelo `ResponsibleService` para acessar dados persistidos.
+
+- **IResponsibleService**
+  - Define a interface para os serviços relacionados ao gerenciamento de responsáveis.
+  - Implementada pelo `ResponsibleService` para realizar operações específicas.
+
+---
+
+**Exceções**
+- **ResourceNotFoundException**
+  - Lançada quando um recurso solicitado (responsável) não é encontrado no repositório.
+  - Utilizada pelo `ResponsibleService`.
+
+- **RequiredObjectIsNullException**
+  - Lançada quando um objeto necessário é passado como nulo em uma operação.
+  - Utilizada pelo `ResponsibleService` para validação de entrada.
+
+---
+
+**Classes**
+- **ResponsibleService**
+  - Implementa `IResponsibleService`.
+  - Interage com o `IResponsibleRepository` para realizar operações de criação, leitura, atualização e exclusão de responsáveis.
+  - Lança exceções como `ResourceNotFoundException` e `RequiredObjectIsNullException` para tratar erros durante as operações.
+
+- **ResponsibleHandler**
+  - Atua como intermediário entre o `ResponsibleService` e o `ResponsibleController`.
+  - Gerencia chamadas de serviço e lida com exceções, delegando operações ao `ResponsibleService`.
+
+- **ResponsibleController**
+  - Controlador que expõe endpoints para operações relacionadas aos responsáveis.
+  - Utiliza o `ResponsibleHandler` para processar as requisições recebidas.
+
+---
+
+** Fluxo de Operações**
+1. O **ResponsibleController** recebe uma requisição do cliente.
+2. A requisição é passada para o **ResponsibleHandler**, que delega a execução para o **ResponsibleService**.
+3. O **ResponsibleService** utiliza o **IResponsibleRepository** para realizar operações com os dados persistidos.
+4. Durante o processamento:
+   - Caso um recurso não seja encontrado, uma `ResourceNotFoundException` é lançada.
+   - Caso algum dado necessário seja nulo, uma `RequiredObjectIsNullException` é lançada.
+5. O resultado ou a exceção gerada é retornada ao controlador, que envia uma resposta ao cliente.
+
+---
+
+**Objetivo Geral**
+Este diagrama demonstra uma arquitetura modular e bem definida, separando claramente responsabilidades e promovendo manutenibilidade. O uso de exceções específicas melhora a robustez do sistema, enquanto a divisão em camadas facilita a escalabilidade e testes.
+
+## 3. Fluxo de armazenamento do dispositivo (Responsável)
+
+![image](https://github.com/user-attachments/assets/babf554a-555d-4a8e-9755-70e3fccb2b46)
+
+Este diagrama apresenta a estrutura e interações entre os componentes responsáveis pelo gerenciamento de armazenamento de dispositivos no sistema. A arquitetura segue um padrão em camadas, promovendo modularidade e separação de responsabilidades.
+
+### **Componentes e Relacionamentos**
+
+**Interfaces**
+- **IDeviceStorageRepository**
+  - Define a interface para operações de repositório relacionadas ao armazenamento de dispositivos.
+  - Implementada pelo `DeviceStorageService` para persistência e consulta de dados.
+
+- **IDeviceStorageService**
+  - Define a interface para serviços relacionados ao gerenciamento de armazenamento de dispositivos.
+  - Implementada pelo `DeviceStorageService`.
+
+---
+
+**Exceções**
+- **ServiceException**
+  - Representa exceções genéricas lançadas pelos serviços.
+  - Utilizada pelo `DeviceStorageService` para sinalizar falhas específicas no processamento.
+
+---
+
+**Classes**
+- **DeviceStorage**
+  - Modelo de dados que representa informações sobre dispositivos armazenados.
+  - Instâncias criadas e manipuladas pelo `DeviceStorageService`.
+
+- **DeviceStorageService**
+  - Implementa `IDeviceStorageService`.
+  - Interage com o `IDeviceStorageRepository` para realizar operações como criação, consulta e atualização de dispositivos.
+  - Lança `ServiceException` em caso de erros durante as operações.
+
+- **DeviceStorageHandler**
+  - Atua como intermediário entre o `DeviceStorageService` e o `DeviceStorageController`.
+  - Gerencia chamadas de serviço e manipula exceções, delegando operações ao `DeviceStorageService`.
+
+- **DeviceStorageController**
+  - Exposição de endpoints para operações relacionadas ao armazenamento de dispositivos.
+  - Utiliza o `DeviceStorageHandler` para processar requisições recebidas.
+
+---
+
+** Fluxo de Operações**
+1. O **DeviceStorageController** recebe uma requisição do cliente.
+2. A requisição é delegada ao **DeviceStorageHandler**, que interage com o **DeviceStorageService** para processar a operação.
+3. O **DeviceStorageService** utiliza o **IDeviceStorageRepository** para acessar ou modificar dados relacionados ao armazenamento de dispositivos.
+4. Durante o processamento:
+   - Caso ocorra algum erro, uma `ServiceException` é lançada.
+5. O resultado ou a exceção é retornado ao controlador, que envia a resposta ao cliente.
+
+---
+
+**Objetivo Geral**
+Este diagrama demonstra uma estrutura organizada e modular para gerenciar o armazenamento de dispositivos, com foco na separação de responsabilidades e manutenibilidade. A camada de serviço lida com lógica de negócio, enquanto os controladores e handlers gerenciam a comunicação com os clientes e o tratamento de exceções.
+
+## 4. Fluxo de interações do e-mail
+
+![image](https://github.com/user-attachments/assets/fab57516-74da-4686-a150-379d02ae1fcd)
+
+Este diagrama apresenta a estrutura e as interações entre os componentes relacionados ao gerenciamento de e-mails no sistema. Ele segue uma arquitetura em camadas, com interfaces, serviços, handlers e controladores trabalhando em conjunto para organizar e processar operações de e-mail.
+
+### **Componentes e Relacionamentos**
+
+**Interfaces**
+- **IEmailRepository**
+  - Define a interface para operações de repositório relacionadas a e-mails.
+  - Utilizada pelo `EmailService` para persistir e consultar informações de e-mails.
+
+- **IEmailService**
+  - Define a interface para os serviços relacionados ao gerenciamento de e-mails.
+  - Implementada pelo `EmailService`.
+
+---
+
+**Exceções**
+- **ResourceNotFoundException**
+  - Lançada quando um recurso de e-mail solicitado não é encontrado no repositório.
+  - Utilizada pelo `EmailService`.
+
+- **RequiredObjectIsNullException**
+  - Lançada quando um objeto obrigatório em uma operação é nulo.
+  - Utilizada pelo `EmailService` para validar entradas de dados.
+
+---
+
+**Classes**
+- **EmailService**
+  - Implementa `IEmailService`.
+  - Realiza operações de e-mails como criação, consulta e atualização.
+  - Interage com o `IEmailRepository` para acesso e manipulação dos dados.
+  - Lança `ResourceNotFoundException` e `RequiredObjectIsNullException` em caso de erros.
+
+- **EmailHandler**
+  - Atua como intermediário entre o `EmailService` e o `EmailController`.
+  - Gerencia chamadas ao serviço e manipula exceções, delegando tarefas ao `EmailService`.
+
+- **EmailController**
+  - Exposição de endpoints relacionados a operações de e-mail.
+  - Utiliza o `EmailHandler` para processar as requisições recebidas.
+
+---
+
+** Fluxo de Operações**
+1. O **EmailController** recebe uma requisição do cliente.
+2. A requisição é passada para o **EmailHandler**, que delega a execução ao **EmailService**.
+3. O **EmailService** utiliza o **IEmailRepository** para acessar ou manipular os dados de e-mails.
+4. Durante o processamento:
+   - Caso um recurso de e-mail não seja encontrado, uma `ResourceNotFoundException` é lançada.
+   - Caso algum dado obrigatório seja nulo, uma `RequiredObjectIsNullException` é lançada.
+5. O resultado ou a exceção é retornado ao controlador, que envia a resposta ao cliente.
+
+---
+
+**Objetivo Geral**
+O diagrama demonstra uma estrutura modular e bem organizada para operações relacionadas ao gerenciamento de e-mails. A separação de responsabilidades entre serviços, handlers e controladores promove manutenibilidade e escalabilidade, enquanto o uso de exceções específicas garante robustez no tratamento de erros.
+
+## 5. Fluxo de Criptografia
+
+![image](https://github.com/user-attachments/assets/804e8589-5493-4eb0-89f8-f8de53612b2d)
+
+Este diagrama descreve a arquitetura dos componentes relacionados ao processamento de mensagens criptografadas e descriptografadas no sistema. Ele destaca as interações entre os controladores, handlers e serviços responsáveis por operações de codificação.
+
+### **Componentes e Relacionamentos**
+
+**Interfaces**
+- **IEncodingService**
+  - Define a interface para os serviços de codificação.
+  - Implementada pelo `EncodingService`.
+
+---
+
+**Modelos de Resultado**
+- **EncryptedMessageResult**
+  - Representa o resultado de uma operação de criptografia.
+  - Criado pelo `EncodingService`.
+
+- **DecryptedMessageResult**
+  - Representa o resultado de uma operação de descriptografia.
+  - Criado pelo `EncodingService`.
+
+- **StatusResponseViewModel<T>**
+  - Um modelo genérico que encapsula o status e o resultado de uma operação.
+  - Utilizado para padronizar as respostas retornadas ao cliente.
+
+---
+
+**Classes**
+- **EncodingService**
+  - Implementa `IEncodingService`.
+  - Processa mensagens, realizando operações de criptografia e descriptografia.
+  - Retorna instâncias de `EncryptedMessageResult` ou `DecryptedMessageResult` conforme o caso.
+
+- **EncodingHandler**
+  - Atua como intermediário entre o `EncodingService` e o `EncodingController`.
+  - Gerencia as chamadas ao serviço de codificação e prepara os resultados para o controlador.
+
+- **EncodingController**
+  - Controlador que expõe endpoints para operações de codificação e decodificação de mensagens.
+  - Utiliza o `EncodingHandler` para processar as requisições recebidas.
+
+---
+
+** Fluxo de Operações**
+1. O **EncodingController** recebe uma requisição para criptografar ou descriptografar uma mensagem.
+2. A requisição é encaminhada para o **EncodingHandler**, que delega a operação ao **EncodingService**.
+3. O **EncodingService** processa a mensagem:
+   - Criptografa ou descriptografa o conteúdo.
+   - Gera um `EncryptedMessageResult` ou `DecryptedMessageResult` com os dados processados.
+4. O resultado é encapsulado em um `StatusResponseViewModel<T>` pelo **EncodingHandler** e retornado ao controlador.
+5. O **EncodingController** envia a resposta ao cliente, incluindo o status da operação e o resultado.
+
+---
+
+**Objetivo Geral**
+O diagrama apresenta uma arquitetura modular para operações de codificação e decodificação de mensagens. A separação de responsabilidades entre controladores, handlers e serviços garante uma estrutura organizada, promovendo facilidade de manutenção e escalabilidade.
+
+## 6. Fluxo de Notificação
+
+![image](https://github.com/user-attachments/assets/8b7a7ad6-4722-4a07-8dcd-7845ac05561d)
+
+Este diagrama apresenta a arquitetura completa dos componentes responsáveis pelo gerenciamento de notificações no sistema. Ele inclui serviços, handlers, controladores e modelos relacionados à manipulação de notificações, armazenamento e requisições.
+
+### **Componentes e Relacionamentos**
+
+**Interfaces**
 - **INotificationStorageRepository**
-  - Define a interface para o repositório de armazenamento de notificações.
-  - Implementada por `notificationStorageRepository`.
+  - Define a interface para as operações de armazenamento de notificações.
+  - Implementada pelo `NotificationStorageService` para acessar os dados persistidos.
 
 - **INotificationStorageService**
   - Define a interface para os serviços de armazenamento de notificações.
-  - Implementada por `notificationStorageService`.
+  - Implementada pelo `NotificationStorageService`.
 
 - **INotificationRequestService**
-  - Define a interface para os serviços relacionados a requisições de notificações.
-  - Implementada por `notificationRequestService`.
+  - Define a interface para os serviços de requisições de notificações.
+  - Implementada pelo `NotificationRequestService`.
 
 - **INotificationFacadeService**
-  - Define a interface para os serviços que agregam múltiplas funcionalidades relacionadas a notificações.
-  - Implementada por `notificationFacadeService`.
+  - Define a interface para os serviços de integração de funcionalidades relacionadas a notificações.
+  - Implementada pelo `NotificationFacadeService`.
 
 ---
 
-### **Classes e Componentes**
+**Modelos**
 - **NotificationStorage**
-  - Representa o modelo de dados de uma notificação armazenada.
+  - Representa o modelo de dados para notificações armazenadas.
+  - Manipulado pelo `NotificationStorageService`.
 
 - **NotificationRequest**
-  - Modelo de dados usado para capturar informações de uma solicitação de notificação.
+  - Representa o modelo de dados para requisições de notificações.
+  - Utilizado pelo `NotificationRequestService`.
 
-- **ServiceException**
-  - Classe para encapsular exceções específicas de serviços.
+- **NotificationStorageCommand**
+  - Modelo de comando para armazenamento de notificações.
+  - Criado e manipulado pelo `NotificationStorageService`.
+
+- **StatusResponseViewModel<T>**
+  - Um modelo genérico que encapsula o status e o resultado de uma operação.
+  - Utilizado para padronizar as respostas ao cliente.
 
 ---
 
-### **Serviços**
+**Serviços**
 - **NotificationStorageService**
   - Implementa `INotificationStorageService`.
-  - Gerencia o armazenamento de notificações.
-  - Depende de `notificationStorageRepository` para acessar dados.
+  - Gerencia o armazenamento e manipulação de notificações persistidas.
+  - Interage com o `INotificationStorageRepository`.
 
 - **NotificationRequestService**
   - Implementa `INotificationRequestService`.
-  - Processa requisições de notificações.
-  - Utiliza `MapperUtil` para transformar dados de entrada.
-  - Depende de `notificationStorageService` para manipular notificações armazenadas.
+  - Gerencia requisições de notificações.
+  - Utiliza dados de `NotificationRequest` e retorna respostas padronizadas.
 
 - **NotificationFacadeService**
   - Implementa `INotificationFacadeService`.
-  - Integra funcionalidades de armazenamento e requisições em uma camada unificada.
+  - Agrega funcionalidades de armazenamento e requisições em uma única camada de serviço.
 
 ---
 
-### **Handlers**
+**Handlers**
 - **NotificationStorageHandler**
-  - Atua como um middleware para operações de armazenamento.
-  - Utiliza `NotificationStorageService` para realizar as ações necessárias.
+  - Intermediário entre o `NotificationStorageService` e o controlador.
+  - Gerencia operações relacionadas ao armazenamento de notificações.
 
 - **NotificationRequestHandler**
-  - Gerencia a execução de solicitações de notificações.
-  - Trabalha junto ao `NotificationRequestService`.
+  - Gerencia operações de requisições de notificações e delega tarefas ao `NotificationRequestService`.
 
 - **NotificationFacadeHandler**
-  - Centraliza as operações do sistema de notificações, usando `NotificationFacadeService`.
+  - Intermediário entre o `NotificationFacadeService` e o controlador.
+  - Gerencia a integração de funcionalidades relacionadas às notificações.
 
 ---
 
-### **Controllers**
+**Controladores**
 - **NotificationStorageController**
-  - Expõe endpoints para operações de armazenamento.
-  - Depende de `NotificationStorageHandler`.
+  - Exposição de endpoints para operações de armazenamento de notificações.
+  - Utiliza o `NotificationStorageHandler`.
 
 - **NotificationRequestController**
-  - Expõe endpoints para processar solicitações de notificações.
-  - Depende de `NotificationRequestHandler`.
+  - Exposição de endpoints para requisições de notificações.
+  - Utiliza o `NotificationRequestHandler`.
 
 - **NotificationFacadeController**
-  - Expõe endpoints para funcionalidades integradas de notificações.
-  - Depende de `NotificationFacadeHandler`.
+  - Exposição de endpoints para funcionalidades integradas relacionadas a notificações.
+  - Utiliza o `NotificationFacadeHandler`.
 
 ---
 
-### **Outros Componentes**
-- **MapperUtil**
-  - Classe utilitária para conversão de objetos entre camadas.
+**Exceções**
+- **ServiceException**
+  - Lançada para sinalizar falhas em operações de serviços.
+
+---
+
+** Fluxo de Operações**
+1. O controlador (`NotificationStorageController`, `NotificationRequestController` ou `NotificationFacadeController`) recebe a requisição do cliente.
+2. A requisição é passada para o handler correspondente (`NotificationStorageHandler`, `NotificationRequestHandler` ou `NotificationFacadeHandler`).
+3. O handler delega a execução ao serviço correspondente (`NotificationStorageService`, `NotificationRequestService` ou `NotificationFacadeService`).
+4. O serviço utiliza os repositórios ou executa a lógica de negócio para realizar a operação.
+5. Em caso de erro, uma `ServiceException` é lançada.
+6. O resultado ou erro é encapsulado em um `StatusResponseViewModel<T>` e retornado ao cliente.
+
+---
+
+**Objetivo Geral**
+Este diagrama demonstra a estrutura completa e modular para gerenciamento de notificações no sistema. Ele promove organização, manutenibilidade e escalabilidade, com uma clara separação de responsabilidades entre controladores, handlers, serviços e repositórios.
+
+## 7. Fluxo de salvar o scan da pulseira
+
+![image](https://github.com/user-attachments/assets/dcda90b5-2832-4e62-8d99-aa433eae5580)
+
+Este diagrama apresenta a arquitetura dos componentes relacionados ao histórico de escaneamento no sistema. Ele inclui os modelos, controladores, handlers e repositórios necessários para registrar e exibir o histórico de interações.
+
+### **Componentes e Relacionamentos**
+
+**Interfaces**
+- **IScanHistoryRepository**
+  - Define a interface para as operações de repositório relacionadas ao histórico de escaneamentos.
+  - Utilizada pelo handler para persistir ou consultar os dados históricos.
+
+---
+
+**Modelos**
+- **ScanHistoryCommand**
+  - Modelo de comando utilizado para criar ou atualizar registros de histórico de escaneamento.
+
+- **ScanHistory**
+  - Representa os dados relacionados a um histórico de escaneamento no sistema.
+  - Manipulado e persistido no repositório.
+
+- **ScanHistoryViewModel**
+  - Modelo de visualização que encapsula os dados do histórico para exibição.
 
 - **StatusResponseViewModel<T>**
-  - Modelo de resposta genérico para exibição de status.
+  - Modelo genérico que encapsula o status da operação e os resultados.
+  - Utilizado para padronizar as respostas do controlador.
 
 ---
 
-### **Fluxo de Operações**
-1. **Requisição de Notificação**
-   - O `NotificationRequestController` recebe uma solicitação.
-   - A requisição é processada pelo `NotificationRequestHandler` que utiliza o `NotificationRequestService`.
-   - Dados de notificações são mapeados e armazenados através do `NotificationStorageService`.
+**Classes**
+- **ScanHistoryHandler**
+  - Intermediário entre o controlador e o repositório.
+  - Gerencia as requisições relacionadas ao histórico de escaneamento e delega operações ao repositório.
+  - Retorna os resultados ou encapsula erros em modelos de resposta padronizados.
 
-2. **Armazenamento de Notificação**
-   - O `NotificationStorageController` interage com o `NotificationStorageHandler` para manipular dados.
-   - O `NotificationStorageHandler` delega ao `NotificationStorageService`, que acessa o repositório.
-
-3. **Integração de Funcionalidades**
-   - O `NotificationFacadeController` gerencia operações complexas utilizando o `NotificationFacadeHandler`, que interage com o `NotificationFacadeService`.
-
-### Diagrama de Segurança (Token JWT)
-
-![image](https://github.com/user-attachments/assets/a413457e-5fae-490f-9842-4a0aeb19ca61)
-
-Este diagrama representa uma arquitetura voltada para autenticação e gerenciamento de usuários com foco no uso de **tokens JWT (JSON Web Token)**. Ele destaca componentes para usuários temporários e permanentes, incluindo controladores, serviços, repositórios e a configuração de segurança. Aqui, o foco será na parte do **token temporário**.
+- **ScanHistoryController**
+  - Controlador que expõe os endpoints para manipulação e consulta do histórico de escaneamentos.
+  - Utiliza o `ScanHistoryHandler` para processar as requisições recebidas.
 
 ---
 
-### **Componentes Relacionados a Tokens Temporários**
-
-### **Entidades**
-- **TempUser**:
-  - Representa um usuário temporário no sistema.
-  - Utilizado em fluxos como criação de contas ou operações que não requerem um usuário permanente.
-
----
-
-### **Repositórios**
-- **TempUserRepository**:
-  - Gerencia a persistência de dados para usuários temporários.
-  - Usado pelo `TempUserService` para acessar, salvar e manipular registros de usuários temporários.
+** Fluxo de Operações**
+1. O **ScanHistoryController** recebe uma requisição para registrar ou consultar um histórico de escaneamento.
+2. A requisição é encaminhada ao **ScanHistoryHandler**, que delega a operação ao repositório através do **IScanHistoryRepository**.
+3. Os dados são processados:
+   - No caso de registro, é criado um `ScanHistoryCommand` para persistência.
+   - No caso de consulta, os dados são encapsulados em um `ScanHistoryViewModel`.
+4. O resultado é encapsulado em um `StatusResponseViewModel<T>` pelo handler e retornado ao controlador.
+5. O controlador envia a resposta final ao cliente, com status e resultados da operação.
 
 ---
 
-### **Serviços**
-- **TempUserService**:
-  - Serviço responsável por operações relacionadas a usuários temporários.
-  - Principais responsabilidades:
-    - Criar registros temporários de usuários.
-    - Gerar tokens JWT específicos para usuários temporários.
-    - Validar e manipular dados temporários utilizando o `TempUserRepository`.
+**Objetivo Geral**
+Este diagrama descreve uma estrutura organizada para o gerenciamento do histórico de escaneamentos no sistema. A arquitetura modular, com separação clara de responsabilidades, facilita a escalabilidade e a manutenção do código, além de garantir respostas padronizadas e uma experiência consistente para o cliente.
 
-- **JwtTokenProvider**:
-  - Fornece funcionalidades para criação, validação e manipulação de tokens JWT.
-  - É utilizado pelo `TempUserService` para gerar tokens JWT temporários que autenticam ou validam ações do usuário temporário.
+## 8. Fluxo de gerenciamento de SMS
 
----
+![image](https://github.com/user-attachments/assets/50d6e85c-251c-4fff-ac36-f04d0069bcc0)
 
-### **Controladores**
-- **TempUserController**:
-  - Exposição de endpoints para gerenciar usuários temporários.
-  - Utiliza o `TempUserService` para atender requisições relacionadas, como:
-    - Registro de usuários temporários.
-    - Recuperação ou validação de tokens temporários.
+Este diagrama apresenta a arquitetura dos componentes responsáveis pelo gerenciamento de envio e processamento de SMS no sistema. Ele descreve as interações entre serviços, handlers, controladores e repositórios, além de destacar os modelos e exceções utilizadas.
 
-- **AuthController**:
-  - Controlador principal para autenticação no sistema.
-  - Pode colaborar com o `TempUserService` para tratar fluxos específicos de autenticação com usuários temporários.
+### **Componentes e Relacionamentos**
+
+**Interfaces**
+- **ISmsHandlerRepository**
+  - Define a interface para as operações de repositório relacionadas ao gerenciamento de SMS.
+  - Utilizada pelo `SmsHandlerService` para acessar dados persistidos.
+
+- **ISmsHandlerService**
+  - Define a interface para os serviços de manipulação de SMS.
+  - Implementada pelo `SmsHandlerService`.
 
 ---
 
-### **Filtro de Autenticação**
-- **JwtAuthFilter**:
-  - Intercepta requisições para validar tokens JWT.
-  - Utiliza o `JwtTokenProvider` para verificar a autenticidade de tokens temporários e garantir acesso seguro a recursos limitados.
+**Modelos**
+- **StatusResponseViewModel<T>**
+  - Um modelo genérico que encapsula o status de uma operação e os resultados.
+  - Utilizado para padronizar as respostas retornadas ao cliente.
 
 ---
 
-**Fluxo de Operações com Tokens Temporários**
-1. **Criação de Usuário Temporário**:
-   - O cliente faz uma solicitação para registrar um usuário temporário.
-   - A requisição é recebida pelo `TempUserController`, que delega ao `TempUserService`.
-   - O `TempUserService` cria o registro no `TempUserRepository` e utiliza o `JwtTokenProvider` para gerar um token JWT temporário.
+**Classes**
+- **SmsHandlerService**
+  - Implementa `ISmsHandlerService`.
+  - Realiza operações de envio e processamento de SMS.
+  - Interage com o `ISmsHandlerRepository` para acessar ou modificar dados persistidos.
+  - Lança exceções como `ResourceNotFoundException` e `RequiredObjectIsNullException` para tratar erros.
 
-2. **Validação de Token**:
-   - Uma requisição com um token temporário é interceptada pelo `JwtAuthFilter`.
-   - O `JwtAuthFilter` valida o token usando o `JwtTokenProvider`.
-   - Se válido, o acesso é concedido aos recursos permitidos para usuários temporários.
+- **SmsHandlerHandler**
+  - Atua como intermediário entre o `SmsHandlerService` e o `SmsHandlerController`.
+  - Gerencia chamadas de serviço e manipula exceções, delegando operações ao `SmsHandlerService`.
 
-3. **Expiração e Remoção**:
-   - O sistema pode definir uma validade para tokens temporários.
-   - Quando expiram, o `TempUserService` remove registros associados no `TempUserRepository`.
+- **SmsHandlerController**
+  - Controlador que expõe os endpoints para operações de envio e manipulação de SMS.
+  - Utiliza o `SmsHandlerHandler` para processar as requisições recebidas.
 
 ---
 
-### **Objetivo Geral**
-A parte de tokens temporários no sistema permite que usuários realizem operações sem a necessidade de uma conta permanente. Essa abordagem é útil para fluxos como:
-- Registro inicial.
-- Operações transitórias com acesso limitado.
-- Fluxos de validação antes de completar a criação de uma conta permanente.
+**Exceções**
+- **ResourceNotFoundException**
+  - Lançada quando um recurso de SMS solicitado não é encontrado no repositório.
+  - Utilizada pelo `SmsHandlerService`.
+
+- **RequiredObjectIsNullException**
+  - Lançada quando um objeto necessário para a operação de SMS é passado como nulo.
+  - Utilizada pelo `SmsHandlerService` para validação de entrada.
+
+---
+
+** Fluxo de Operações**
+1. O **SmsHandlerController** recebe uma requisição de envio ou processamento de SMS.
+2. A requisição é encaminhada ao **SmsHandlerHandler**, que delega a operação ao **SmsHandlerService**.
+3. O **SmsHandlerService** utiliza o **ISmsHandlerRepository** para acessar ou modificar os dados.
+4. Durante o processamento:
+   - Caso o recurso não seja encontrado, uma `ResourceNotFoundException` é lançada.
+   - Caso algum dado necessário seja nulo, uma `RequiredObjectIsNullException` é lançada.
+5. O resultado é encapsulado em um `StatusResponseViewModel<T>` pelo handler e retornado ao controlador.
+6. O controlador envia a resposta ao cliente, com o status e os resultados da operação.
+---
+
+**Objetivo Geral**
+Este diagrama demonstra uma estrutura robusta e modular para o gerenciamento de SMS no sistema. A separação de responsabilidades entre controladores, handlers e serviços facilita a escalabilidade e manutenibilidade do código, enquanto o uso de exceções específicas promove a robustez no tratamento de erros.
