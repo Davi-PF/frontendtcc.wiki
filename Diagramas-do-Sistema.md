@@ -6,28 +6,42 @@ Os diagramas abaixo detalham a arquitetura, o fluxo de funcionamento e as relaç
 ---
 
 ## 1. Diagrama de Arquitetura
-Este diagrama representa a visão geral da arquitetura do ZLO Login e sua interação com o client, que representa o fim de sua responsabilidade.
+Este diagrama representa a visão geral da arquitetura do Frontend utilizado pelo terceiro, onde ele escaneia a pulseira e acessa o frontend que está hospedado na AWS.
 
-![image](https://github.com/user-attachments/assets/c6d8421f-1e4e-4115-8c94-21c34004c1f3)
+![diagrama c4-Arquitetura-Frontend drawio](https://github.com/user-attachments/assets/c1cf739d-40df-4c29-a2a4-92c637e58d33)
+
 
 ---
 
 ## 2. Diagrama de entidades do Banco de dados:
-Este diagrama representa a visão geral de entidades pertinentes a aplicação do microserviço de autenticação.
+Este diagrama representa a visão geral de entidades pertinentes a aplicação do frontend que é utilizado pelo terceiro.
 
-![image](https://github.com/user-attachments/assets/14b8cf79-1a84-4bab-9ca7-703a043c8edc)
+![image](https://github.com/user-attachments/assets/970e1d8a-83d5-4778-b8fc-343767e90c8a)
 
 ---
 
-## 3. Diagrama de Entidades Relacionadas - Visão Geral:
+## 3. Diagrama de Entidades Relacionadas - Visão Geral
+
+### 3.1 Diagrama do Microserviço de Autenticação
+Deste diagrama, é feito a utilização do token temporário para que o Terceiro que está prestando ajuda ao escanear a pulseira do dependente, utiliza para conseguir acessar certos endpoints para garantir a segurança e não haver conflitos de informações.
+
 ![visao_geral](https://github.com/user-attachments/assets/1b247c69-3e6e-42bd-866d-321efc53cc7d)
 
-## 3.1 Diagrama de Entidades Relacionadas com Metodos e Propriedades - Visão Geral:
-![diagram_method_props](https://github.com/user-attachments/assets/6d04772e-cf77-49d8-a9a3-9ead14ec642c)
+### 3.2 Diagrama do sistema de notificação
+
+![INotificationStorageService](https://github.com/user-attachments/assets/49960af5-cbee-4187-9b46-2cece1610500)
+
+### 3.3 Diagrama do sistema de histórico de scans
+
+![Scanhistory](https://github.com/user-attachments/assets/cd1d1355-2cf4-4c6d-b07e-64f53080c482)
+
+### 3.4 Diagrama do sistema de armazenamento de dispositivos
+
+![devicestorage](https://github.com/user-attachments/assets/abf26ce5-1f4f-4b2f-bc63-8d96beeffe13)
+
 
 ---
 
-## 4. Diagrama de Sequência
-### Descrição
-Este diagrama mostra o fluxo de execução de algumas das operações mais importantes, como autenticação do usuário e redefinição de senha com token JWT:
-![diagrama_sequenciaAjustado](https://github.com/user-attachments/assets/9652d203-dfe3-4bdb-8214-08b721418940)
+## 4. Fluxo de navegação
+
+![diagrama c4-Fluxo do frontend drawio](https://github.com/user-attachments/assets/0d2c4603-9114-459c-a23a-85df2d1f3447)
