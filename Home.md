@@ -12,6 +12,7 @@ Esse frontend é responsável pela interação do terceiro com as informações 
 2. [Diagramas](https://github.com/Davi-PF/frontendtcc/wiki/2.-Diagramas)
 
    2.1. [Modelo C4 Geral](https://github.com/Davi-PF/frontendtcc/wiki/2.1.-Modelo-C4-Geral)
+
    2.2. [Diagramas de Caso de Uso](https://github.com/Davi-PF/frontendtcc/wiki/2.2.-Diagramas-de-Caso-de-Uso)
 
 3. [Configuração do ambiente](https://github.com/Davi-PF/frontendtcc/wiki/3.-Configura%C3%A7%C3%A3o-do-ambiente)
