@@ -5,7 +5,7 @@ Esse frontend é responsável pela interação do terceiro com as informações 
 ## Sumário
 1. [Visão Geral](https://github.com/Davi-PF/frontendtcc/wiki/1.-Vis%C3%A3o-Geral)
 
-   1.1. https://github.com/Davi-PF/frontendtcc/wiki/1.1.-Tecnologias-envolvidas
+   1.1. [Tecnologias Envolvidas](https://github.com/Davi-PF/frontendtcc/wiki/1.1.-Tecnologias-envolvidas)
 
    1.2. [Estrutura de pastas](https://github.com/Davi-PF/frontendtcc/wiki/1.1.-Estrutura-de-Pastas)
 
