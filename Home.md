@@ -5,9 +5,11 @@ Esse frontend é responsável pela interação do terceiro com as informações 
 ## Sumário
 1. [Visão Geral](https://github.com/Davi-PF/frontendtcc/wiki/1.-Vis%C3%A3o-Geral)
 
-   1.1. [Estrutura de pastas](https://github.com/Davi-PF/frontendtcc/wiki/1.1.-Estrutura-de-Pastas)
+   1.1. https://github.com/Davi-PF/frontendtcc/wiki/1.1.-Tecnologias-envolvidas
 
-   1.2. [Requisitos Funcionais e Não Funcionais](https://github.com/Davi-PF/frontendtcc/wiki/1.2.-Requisitos-Funcionais-e-N%C3%A3o-Funcionais)
+   1.2. [Estrutura de pastas](https://github.com/Davi-PF/frontendtcc/wiki/1.1.-Estrutura-de-Pastas)
+
+   1.3. [Requisitos Funcionais e Não Funcionais](https://github.com/Davi-PF/frontendtcc/wiki/1.2.-Requisitos-Funcionais-e-N%C3%A3o-Funcionais)
 
 2. [Diagramas](https://github.com/Davi-PF/frontendtcc/wiki/2.-Diagramas)
 
@@ -23,4 +25,4 @@ Esse frontend é responsável pela interação do terceiro com as informações 
 
 4. [Relatórios de Qualidade](https://github.com/Davi-PF/frontendtcc/wiki/4.-Relat%C3%B3rio-de-Qualidade)
 
-5. 
+5. [Como contribuir com o Projeto](https://github.com/Davi-PF/frontendtcc/wiki/5.-Como-contribuir-com-o-projeto%3F)
