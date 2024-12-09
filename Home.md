@@ -6,10 +6,12 @@ Esse frontend é responsável pela interação do terceiro com as informações 
 1. [Visão Geral](https://github.com/Davi-PF/frontendtcc/wiki/1.-Vis%C3%A3o-Geral)
 
    1.1. [Estrutura de pastas](https://github.com/Davi-PF/frontendtcc/wiki/1.1.-Estrutura-de-Pastas)
+   1.2. [Requisitos Funcionais e Não Funcionais](https://github.com/Davi-PF/frontendtcc/wiki/1.2.-Requisitos-Funcionais-e-N%C3%A3o-Funcionais)
 
 2. [Diagramas](https://github.com/Davi-PF/frontendtcc/wiki/2.-Diagramas)
 
    2.1. [Modelo C4 Geral](https://github.com/Davi-PF/frontendtcc/wiki/2.1.-Modelo-C4-Geral)
+   2.2. [Diagramas de Caso de Uso](https://github.com/Davi-PF/frontendtcc/wiki/2.2.-Diagramas-de-Caso-de-Uso)
 
 3. [Configuração do ambiente](https://github.com/Davi-PF/frontendtcc/wiki/3.-Configura%C3%A7%C3%A3o-do-ambiente)
 
